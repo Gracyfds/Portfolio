@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gracy Fernandes — Technical Writer, Instructional Designer & Content Strategist</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-light: #2563eb;
+    --accent: #0ea5e9;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --badge-bg: #eff6ff;
+    --gold-bg: #fffbeb;
+    --gold-border: #fde68a;
+    --gold-text: #92400e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  a { color: var(--primary-light); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Header & Navigation */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .brand {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--primary);
+    letter-spacing: -0.02em;
+  }
+  .brand span {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  nav {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+  nav a {
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 0.92rem;
+    transition: color 0.2s;
+  }
+  nav a:hover {
+    color: var(--primary-light);
+    text-decoration: none;
+  }
+
+  /* Hero Section */
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #ffffff;
+    padding: 4.5rem 1.5rem 4rem;
+  }
+  .hero-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    color: #e0f2fe;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 4vw, 2.9rem);
+    line-height: 1.2;
+    font-weight: 800;
+    max-width: 820px;
+    margin-bottom: 1.15rem;
+    letter-spacing: -0.02em;
+  }
+  .hero p {
+    font-size: 1.1rem;
+    color: #cbd5e1;
+    max-width: 780px;
+    margin-bottom: 2rem;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.75rem;
+  }
+  .btn-primary {
+    background: #ffffff;
+    color: var(--primary);
+    font-weight: 700;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: transform 0.15s, box-shadow 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    text-decoration: none;
+  }
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    font-weight: 600;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: background 0.15s;
+    display: inline-block;
+  }
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+    text-decoration: none;
+  }
+
+  /* Stats Bar */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 2rem;
+  }
+  .stat-item strong {
+    display: block;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #ffffff;
+  }
+  .stat-item span {
+    font-size: 0.88rem;
+    color: #cbd5e1;
+  }
+
+  /* Layout Containers */
+  section {
+    padding: 4rem 1.5rem;
+  }
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .section-header {
+    margin-bottom: 2.25rem;
+  }
+  .section-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--primary-light);
+    margin-bottom: 0.4rem;
+  }
+  .section-header h2 {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+  .section-header p {
+    color: var(--muted);
+    max-width: 720px;
+    font-size: 1.02rem;
+  }
+
+  /* Filter Buttons */
+  .filter-bar {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.75rem;
+  }
+  .filter-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 0.5rem 1.05rem;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover {
+    border-color: var(--primary-light);
+    color: var(--primary-light);
+  }
+  .filter-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+  }
+
+  /* Cards Grid */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 1.35rem;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.6rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
+  }
+  .card-category {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--primary-light);
+    background: var(--badge-bg);
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    margin-bottom: 0.8rem;
+    width: fit-content;
+  }
+  .card h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.55rem;
+    color: var(--text);
+  }
+  .card p {
+    font-size: 0.94rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  .pill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: auto;
+  }
+  .pill {
+    font-size: 0.78rem;
+    background: #f1f5f9;
+    color: #334155;
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    font-weight: 500;
+  }
+
+  /* Tools, Tech & Certifications Section */
+  .bg-white {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .toolkit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+  .toolkit-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.4rem;
+  }
+  .toolkit-box h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 0.75rem;
+  }
+  .cert-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .cert-list li {
+    font-size: 0.92rem;
+    color: var(--text);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .cert-check {
+    color: #16a34a;
+    font-weight: 800;
+  }
+
+  /* Leadership & Award Spotlight */
+  .leadership-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 1.5rem;
+  }
+  @media (max-width: 850px) {
+    .leadership-grid { grid-template-columns: 1fr; }
+  }
+  .award-card {
+    background: var(--gold-bg);
+    border: 1px solid var(--gold-border);
+    border-radius: 12px;
+    padding: 1.75rem;
+  }
+  .award-badge {
+    display: inline-block;
+    background: #fef3c7;
+    color: var(--gold-text);
+    font-weight: 800;
+    font-size: 0.8rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 0.85rem;
+    border: 1px solid #fcd34d;
+  }
+  .award-card h3 {
+    color: #78350f;
+    font-size: 1.25rem;
+    margin-bottom: 0.6rem;
+  }
+  .award-card p {
+    color: #92400e;
+    font-size: 0.95rem;
+    margin-bottom: 0.9rem;
+  }
+  .team-bubbles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .team-bubble {
+    background: var(--badge-bg);
+    color: var(--primary);
+    border: 1px solid #bfdbfe;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+  }
+
+  /* Contact Section */
+  .contact-box {
+    background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 2.75rem 2rem;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+  @media (max-width: 820px) {
+    .contact-box { grid-template-columns: 1fr; }
+  }
+  .contact-box h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.65rem;
+  }
+  .contact-box p {
+    color: #cbd5e1;
+    margin-bottom: 1.25rem;
+    font-size: 0.98rem;
+  }
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    font-size: 0.95rem;
+  }
+  .contact-details a {
+    color: #7dd3fc;
+    font-weight: 600;
+  }
+  .contact-form {
+    background: #ffffff;
+    color: var(--text);
+    padding: 1.5rem;
+    border-radius: 12px;
+  }
+  .form-group {
+    margin-bottom: 0.9rem;
+  }
+  .form-group label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    color: var(--muted);
+  }
+  .form-group input, .form-group textarea {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.92rem;
+  }
+  .form-submit {
+    width: 100%;
+    background: var(--primary-light);
+    color: #ffffff;
+    border: none;
+    padding: 0.75rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+  .form-submit:hover {
+    background: var(--primary);
+  }
+  .form-feedback {
+    display: none;
+    margin-top: 0.75rem;
+    font-size: 0.88rem;
+    color: #15803d;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  footer {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    color: var(--muted);
+    font-size: 0.86rem;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <div class="brand">
+      Gracy Fernandes
+      <span>Technical Writer • Instructional Designer • Content Strategist</span>
+    </div>
+    <nav>
+      <a href="#expertise">What I Do</a>
+      <a href="#toolkit">Tools & Certifications</a>
+      <a href="#leadership">Team Lead & Awards</a>
+      <a href="#collaboration">How I Work</a>
+      <a href="#contact">Contact Me</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">★ Star of the Month Award Winner • 8+ Years Experience</div>
+    <h1>I turn complex technical concepts into clear documentation, accessible training, and content that grows traffic.</h1>
+    <p>Hi, I'm Gracy Fernandes. Over the past 8+ years, I have worked independently, with the Geographic team and as a Team Lead creating developer-ready documents, SOPs, WCAG-compliant e-learning modules, user manuals, and SEO web content—while mentoring fellow writers. I am a quick learner with strong technical knowledge, high productivity, and a proven record of on-time delivery. Adept at handling multiple parallel projects and complex tasks while driving active collaboration with geographical teams, stakeholders, and subject matter experts (SMEs) across diverse global time zones.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Contact Me</a>
+      <a href="#expertise" class="btn-secondary">Explore My Experience</a>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-item">
+        <strong>8+ Years</strong>
+        <span>Technical Writing, Academic Writing & Instructional Designer</span>
+      </div>
+      <div class="stat-item">
+        <strong>API & DITA Certified</strong>
+        <span>Postman, Swagger, XML/DITA & Code Fluency</span>
+      </div>
+      <div class="stat-item">
+        <strong>WCAG & Simulations</strong>
+        <span>Accessible E-Learning, Show Me & Try Me</span>
+      </div>
+      <div class="stat-item">
+        <strong>Team Lead & Mentor</strong>
+        <span>Peer Reviews, Quality Training & Global Delivery</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="expertise">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Core Capabilities</span>
+      <h2>What I Create & Deliver</h2>
+      <p>Whether I am explaining a software feature, scripting an e-learning module, or growing a brand's online reach, my goal is always the same: make things simple, accurate, and genuinely useful.</p>
+    </div>
+
+    <div class="filter-bar" role="tablist" aria-label="Filter capabilities">
+      <button class="filter-btn active" data-filter="all">All Capabilities</button>
+      <button class="filter-btn" data-filter="tech">Technical Writing</button>
+      <button class="filter-btn" data-filter="id">Instructional Design</button>
+      <button class="filter-btn" data-filter="content">Web Content, SEO & Growth</button>
+    </div>
+
+    <div class="cards-grid" id="capability-grid">
+      <div class="card" data-category="tech">
+        <div>
+          <span class="card-category">Technical Writing</span>
+          <h3>API Documentation with Postman & Swagger</h3>
+          <p>I test endpoints directly and write clear, developer-friendly API references, request/response examples, authentication guides for endusers to test the API's.</p>
+        <div class="pill-list">
+          <span class="pill">Postman</span>
+          <span class="pill">Swagger / OpenAPI</span>
+          <span class="pill">API Testing</span>
+          <span class="pill">Markdown</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="tech">
+        <div>
+          <span class="card-category">Technical Documentation</span>
+          <h3>User Manuals, SOPs & Document Standardization</h3>
+          <p>I build easy-to-follow user manuals, Standard Operating Procedures (SOPs), and structured DITA topics. I also establish shared style guides and templates so every team document looks and reads consistently.</p>
+        </div>
+        <div class="pill-list">
+          <span class="pill">DITA Writing</span>
+          <span class="pill">User Manuals</span>
+          <span class="pill">SOPs</span>
+          <span class="pill">Standardization</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="id">
+        <div>
+          <span class="card-category">Instructional Design</span>
+          <h3>WCAG-Compliant E-Learning & Storyboards</h3>
+          <p>I design end-to-end storyboards (SB) and e-learning courses tailored to strict client WCAG accessibility standards—ensuring screen-reader compatibility, clear visual hierarchy, and inclusive learning experiences.</p>
+        </div>
+        <div class="pill-list">
+          <span class="pill">WCAG Accessibility</span>
+          <span class="pill">Storyboards (SB)</span>
+          <span class="pill">Audio Scripts</span>
+          <span class="pill">Academic Content</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="id">
+        <div>
+          <span class="card-category">Interactive Training</span>
+          <h3>"Show Me" & "Try Me" Simulations & Mini Projects</h3>
+          <p>I create guided "Show Me" software walkthroughs, interactive "Try Me" practice simulations, and hands-on mini projects that help learners build real confidence before working in live environments.</p>
+        </div>
+        <div class="pill-list">
+          <span class="pill">Show Me Simulations</span>
+          <span class="pill">Try Me Simulations</span>
+          <span class="pill">Mini Projects</span>
+          <span class="pill">Voiceover Scripts</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="content">
+        <div>
+          <span class="card-category">Digital Growth & SEO</span>
+          <h3>Product Promotion & Website Traffic Scaling</h3>
+          <p>I promote company products and services by creating high-value web content, SEO articles, and Web 2.0 assets—helping scale website visibility and drive measurable increases in customer visits.</p>
+        </div>
+        <div class="pill-list">
+          <span class="pill">SEO Writing</span>
+          <span class="pill">Product Promotion</span>
+          <span class="pill">Web 2.0</span>
+          <span class="pill">Traffic Growth</span>
+        </div>
+      </div>
+
+      <div class="card" data-category="content">
+        <div>
+          <span class="card-category">Editorial & Web Content</span>
+          <h3>Articles, Web Pages & Academic Resources</h3>
+          <p>Whether writing thought-leadership articles, product landing pages, or structured academic learning material, I adapt my tone to match the audience while keeping every sentence clear and engaging.</p>
+        </div>
+        <div class="pill-list">
+          <span class="pill">Web Content</span>
+          <span class="pill">Feature Articles</span>
+          <span class="pill">Academic Writing</span>
+          <span class="pill">Audience-First Tone</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="toolkit" class="bg-white">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Technical Stack & Credentials</span>
+      <h2>Tools, Code Fluency & Certifications</h2>
+      <p>Because I understand how software is built and tested, I can read code, run API requests, and collaborate directly with engineering and QA teams without heavy hand-holding.</p>
+    </div>
+
+    <div class="toolkit-grid">
+      <div class="toolkit-box">
+        <h3>Authoring, Docs & Productivity</h3>
+        <div class="pill-list">
+          <span class="pill">Authoring Tools & Software</span>
+          <span class="pill">Swagger / OpenAPI</span>
+          <span class="pill">Postman</span>
+          <span class="pill">DITA / XML</span>
+          <span class="pill">Markdown</span>
+          <span class="pill">MS Office Suite</span>
+          <span class="pill">Google Docs</span>
+          <span class="pill">Jira</span>
+          <span class="pill">GitHub</span>
+          <span class="pill">Slack</span>
+          <span class="pill">StackEdit</span>
+          <span class="pill">Captivate</span>
+          <span class="pill">Articulate</span>
+          <span class="pill"> Camtasia</span>
+        </div>
+      </div>
+
+      <div class="toolkit-box">
+        <h3>Hands-On Programming & Web</h3>
+        <div class="pill-list">
+          <span class="pill">Java</span>
+          <span class="pill">C</span>
+          <span class="pill">C++</span>
+          <span class="pill">HTML</span>
+          <span class="pill">CSS </span>
+          <span class="pill">Rest APIs</span>
+          <span class="pill">Automation Testing </span>
+          <span class="pill">Git Workflows</span>
+          <span class="pill">Oracle</span>
+        </div>
+      </div>
+
+      <div class="toolkit-box">
+        <h3>Verified Certifications</h3>
+        <ul class="cert-list">
+          <li><span class="cert-check">✓</span> <span><strong>DITA Writing Certification</strong> — Structured authoring & topic-based documentation</span></li>
+          <li><span class="cert-check">✓</span> <span><strong>Technical Writing Certification</strong> — Information architecture, SOPs & user guides</span></li>
+          <li><span class="cert-check">✓</span> <span><strong>API Testing with Postman</strong> — Endpoint validation, collections & API docs</span></li>
+          <li><span class="cert-check">✓</span> <span><strong>Selenium Java Automation Testing Certification</strong> —Automate Web-Based Testing with Java</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="leadership">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Leadership & Recognition</span>
+      <h2>Leading Teams, Raising Quality & Earning Trust</h2>
+      <p>Beyond individual writing, I enjoy helping teams grow stronger, keeping projects on schedule, and building smooth relationships with clients and SMEs.</p>
+    </div>
+
+    <div class="leadership-grid">
+      <div class="card">
+        <div>
+          <span class="card-category">Team Lead & Mentorship</span>
+          <h3>Managing Workflows, Peer Reviews & Quality Training</h3>
+          <p>Stepped into a Team Lead role where I coordinated daily deliverables, reviewed teammates' drafts with constructive feedback, and organized practical training sessions that noticeably improved writing clarity and accuracy across the team.</p>
+          <p>I also guided writers one-on-one—helping new and experienced team members master templates, technical concepts, and deadline management.</p>
+        </div>
+        <div class="pill-list">
+          <span class="pill">Team Management</span>
+          <span class="pill">Peer Reviews</span>
+          <span class="pill">Quality Workshops</span>
+          <span class="pill">1-on-1 Coaching</span>
+        </div>
+      </div>
+
+      <div class="award-card">
+        <div class="award-badge">★ Recognition & Impact</div>
+        <h3>Star of the Month Award</h3>
+        <p>Recognized with the <strong>Star of the Month</strong> award for consistent on-time delivery, ownership of multi-team deliverables, and raising overall documentation quality.</p>
+        <p><strong>Client & SME Partnership:</strong> Trusted to handle client calls, gather requirements professionally from Subject Matter Experts (SMEs), and turn complex technical inputs into polished final deliverables.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="collaboration" class="bg-white">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">How I Work</span>
+      <h2>Cross-Functional & Global Time Zone Collaboration</h2>
+      <p>Great documentation and e-learning never happen in isolation. I work seamlessly alongside every team involved in bringing a product or course to life.</p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div>
+          <span class="card-category">Cross-Team Alignment</span>
+          <h3>Partnering Across Every Discipline</h3>
+          <p>I coordinate daily via Slack, Jira, and GitHub to keep content aligned with product releases, visual standards, and accessibility checks.</p>
+        </div>
+        <div class="team-bubbles">
+          <span class="team-bubble">Developers</span>
+          <span class="team-bubble">QA Team</span>
+          <span class="team-bubble">Editorial Team</span>
+          <span class="team-bubble">Graphic Team</span>
+          <span class="team-bubble">Video Team</span>
+          <span class="team-bubble">SMEs</span>
+          <span class="team-bubble">Clients & Stakeholders</span>
+          <span class="team-bubble">Peers</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="card-category">Execution & Agility</span>
+          <h3>Quick Learner & Multi-Project Delivery</h3>
+          <p>I pick up new tools, codebases, and product domains rapidly. Whether juggling multiple parallel projects or tight release sprints, I stay organized and deliver on time without compromising quality.</p>
+        </div>
+        <div class="pill-list">
+          <span class="pill">Quick Learner</span>
+          <span class="pill">High Productivity</span>
+          <span class="pill">On-Time Delivery</span>
+          <span class="pill">Multi-Project Handling</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="card-category">Global Reach</span>
+          <h3>Experienced Across Different Time Zones</h3>
+          <p>Experienced working with geographically distributed teams and international stakeholders—running clear async handoffs and overlapping meetings so progress never stalls overnight.</p>
+        </div>
+        <div class="pill-list">
+          <span class="pill">Global Teams</span>
+          <span class="pill">Cross-Time Zone Sync</span>
+          <span class="pill">Clear Async Updates</span>
+          <span class="pill">Stakeholder Alignment</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="contact-box">
+      <div>
+        <h2>Let's Talk About Your Team's Next Project</h2>
+        <p>Looking for a Technical Writer, Content Specialist, or Instructional Designer who can lead projects, collaborate with engineers, and deliver on schedule? I'd love to connect.</p>
+        <div class="contact-details">
+          <div><strong>Email:</strong> <a href="mailto:gracefull03@gmail.com">gracefull03@gmail.com</a></div>
+          <div><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/gracy-fernandes-2b744a44" target="_blank" rel="noopener">Gracy Fernandes</a></div>
+          <div><strong>Availability:</strong> Open to Full-Time, Lead & Contract Roles (Remote / Full-Time)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Gracy Fernandes • Technical Writer, Instructional Designer & Content Strategist</p>
+</footer>
+
+<script>
+  // Interactive Capability Filtering
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('#capability-grid .card');
+
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.getAttribute('data-filter');
+
+      cards.forEach(card => {
+        if (filter === 'all' || card.getAttribute('data-category') === filter) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Contact Form Feedback
+  document.getElementById('recruiter-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    document.getElementById('form-feedback').style.display = 'block';
+    this.reset();
+  });
+</script>
+
+</body>
+</html>
